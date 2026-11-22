@@ -1,9 +1,6 @@
 (function () {
   'use strict';
 
-  /* Fotky jsou v HTML (index.html, sekce #produkce). Tenhle skript řeší jen:
-     která karta je uprostřed a lightbox. Posouvání obstarává CSS scroll-snap. */
-
   var section = document.getElementById('produkce');
   var stage = document.getElementById('mfgStage');
   var dotsWrap = document.getElementById('mfgDots');
@@ -13,6 +10,31 @@
   var lbFig = document.getElementById('mfgLbFig');
 
   if (!section || !stage || !dotsWrap || !prevBtn || !nextBtn || !lb || !lbFig) return;
+
+   var ZOOM_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+
+  var polozky = [
+    { src: 'zaznam-koncertu',         alt: 'Záznam koncertu',         w: 1600, h: 900  },
+    { src: 'prenos-bohosluzby',       alt: 'Přenos bohoslužby',       w: 1600, h: 900  },
+    { src: 'festival-duchovni-hudby', alt: 'Festival duchovní hudby', w: 1600, h: 1067 },
+    { src: 'literarni-pout',          alt: 'Literární pouť',          w: 1600, h: 1153 },
+    { src: 'reportazni-rozhovor',     alt: 'Reportážní rozhovor',     w: 1600, h: 1069 },
+    { src: 'letecka-technika',        alt: 'Letecká technika',        w: 1600, h: 1067 },
+    { src: 'hudba-na-schodech',       alt: 'Hudba na schodech',       w: 1600, h: 1066 },
+    { src: 'pietni-akt',              alt: 'Pietní akt',              w: 1600, h: 1067 },
+    { src: 'hudecek-luhacovice',      alt: 'Hudeček Luhačovice',      w: 1600, h: 1200 }
+    
+  ];
+
+  stage.innerHTML = polozky.map(function (p, i) {
+    return '' +
+      '<figure class="mfg-card" style="--r: ' + p.w + '/' + p.h + '">' +
+        '<img src="galerie/' + p.src + '.webp" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">' +
+        '<button type="button" class="mfg-card-btn" aria-label="Zvětšit: ' + p.alt + '">' +
+          '<span class="mfg-zoom" aria-hidden="true">' + ZOOM_ICON + '</span>' +
+        '</button>' +
+      '</figure>';
+  }).join('');
 
   var cards = Array.prototype.slice.call(stage.querySelectorAll('.mfg-card'));
   if (!cards.length) return;
