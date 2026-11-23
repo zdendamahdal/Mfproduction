@@ -23,12 +23,12 @@
 }
 
 .btn-primary {
-  background: var(--blue);
-  color: var(--white);
+  background: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
 .btn-primary:hover {
-  background: var(--blue-light);
+  background: var(--color-accent-light);
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(11, 94, 215, 0.35);
 }

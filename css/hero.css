@@ -30,7 +30,7 @@
 .hero-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--bg-primary) 0%, var(--bg-primary) 5%, rgba(3, 13, 28, 0.72) 35%, rgba(3, 13, 28, 0.15) 90%);
+  background: linear-gradient(90deg, var(--color-bg-base) 0%, var(--color-bg-base) 5%, rgba(3, 13, 28, 0.72) 35%, rgba(3, 13, 28, 0.15) 90%);
 }
 
 .hero-content {
@@ -48,7 +48,7 @@
   line-height: 1.06;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  color: var(--white);
+  color: var(--color-text-primary);
 }
 
 .hero-subtitle {
@@ -59,7 +59,7 @@
   letter-spacing: 2.5px;
   text-transform: uppercase;
   text-align: center;
-  color: var(--white);
+  color: var(--color-text-primary);
 }
 
 @media (max-width: 700px) {

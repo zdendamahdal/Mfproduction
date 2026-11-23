@@ -5,9 +5,9 @@
   --logo-gap: 20px;
   --scroll-duration: 120s;
   padding: 80px 0;
-  background: var(--bg-secondary);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--color-bg-surface);
+  /* border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border); */
 }
 
 .clients-scroll {
