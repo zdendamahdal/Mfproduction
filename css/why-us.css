@@ -6,13 +6,20 @@
 }
 
 .why-content {
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  justify-items: center;
   gap: clamp(2rem, 7vw, 7rem);
-  flex-wrap: wrap;
   padding: clamp(3rem, 8vw, 6rem) 1rem;
 }
+
+.stat:first-child { justify-self: end; }
+.stat:last-child  { justify-self: start; }
+
+
+
+
 
 .stat {
   text-align: center;
@@ -21,8 +28,9 @@
 /* číslo: bílá -> jemná modrá, stín přes filter (text-shadow by se kreslil přes průhledný text) */
 .stat h2 {
   margin: 0;
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 800;
+  padding-right: 0.03em; /* vyrovná záporný letter-spacing */
+  font-size: clamp(3rem, 3.5vw, 6rem);
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   background: linear-gradient(180deg, #ffffff 35%, #aebfe6 100%);
@@ -31,12 +39,6 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
-}
-
-/* modrý akcent na plusku (smaž, pokud ho chceš také bílý) */
-.stat .plus {
-  -webkit-text-fill-color: #2f80f0;
-  color: #2f80f0;
 }
 
 /* popisek */
@@ -52,13 +54,15 @@
 
 /* prostřední číslo je větší */
 .stat--main h2 {
-  font-size: clamp(4rem, 9vw, 8rem);
+  font-size: clamp(4rem, 4.5vw, 8rem);
 }
 
 @media (max-width: 768px) {
   .why-content {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+
+  .stat:first-child,
+  .stat:last-child { justify-self: center; }
 }
