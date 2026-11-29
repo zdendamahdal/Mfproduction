@@ -21,6 +21,9 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 30px;
+  padding: 0 40px;
+  max-width: none;
+  margin: 0;
 }
 
 .logo {
@@ -28,7 +31,7 @@
   align-items: center;
   gap: 13px;
   text-decoration: none;
-  
+  margin-left: 100px;
 }
 
 .logo-icon {
@@ -65,8 +68,9 @@
 
 .main-nav {
   display: flex;
-  justify-content: center;
-}
+  justify-content: flex-end;
+  margin-right: 300px;
+} 
 
 .main-nav ul {
   display: flex;

@@ -25,11 +25,13 @@
     { src: 'hudecek-luhacovice',      alt: 'Hudeček Luhačovice',      w: 1600, h: 1200 }
     
   ];
+  
+  var START = Math.floor(polozky.length / 2);   // prostřední karta
 
   stage.innerHTML = polozky.map(function (p, i) {
     return '' +
       '<figure class="mfg-card" style="--r: ' + p.w + '/' + p.h + '">' +
-        '<img src="galerie/' + p.src + '.webp" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">' +
+        '<img src="galerie/' + p.src + '.webp" alt="' + p.alt + '" width="' + p.w + '" height="' + p.h + '" loading="' + (i === START ? 'eager' : 'lazy') + '" decoding="async">' +
         '<button type="button" class="mfg-card-btn" aria-label="Zvětšit: ' + p.alt + '">' +
           '<span class="mfg-zoom" aria-hidden="true">' + ZOOM_ICON + '</span>' +
         '</button>' +
@@ -195,6 +197,7 @@
     });
   });
 
-  setActive(0);
-  scrollToCard(0, true);
+  setActive(START);
+  scrollToCard(START, true);
 })();
+
