@@ -7,19 +7,13 @@
 
 .why-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* tři stejné sloupce */
   align-items: end;
-  justify-items: center;
-  gap: clamp(2rem, 7vw, 7rem);
+  column-gap: clamp(1rem, 3vw, 3rem);
+  max-width: 70rem;
+  margin: 0 auto; /* celý blok na střed stránky */
   padding: clamp(3rem, 8vw, 6rem) 1rem;
 }
-
-.stat:first-child { justify-self: end; }
-.stat:last-child  { justify-self: start; }
-
-
-
-
 
 .stat {
   text-align: center;
@@ -59,10 +53,7 @@
 
 @media (max-width: 768px) {
   .why-content {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
   }
-
-  .stat:first-child,
-  .stat:last-child { justify-self: center; }
 }

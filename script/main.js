@@ -34,16 +34,16 @@
     });
   }
 
-  function initClientsPause() {
-    const section = document.querySelector('.clients');
-    if (!section || !('IntersectionObserver' in window)) return;
+  // function initClientsPause() {
+  //   const section = document.querySelector('.clients');
+  //   if (!section || !('IntersectionObserver' in window)) return;
 
-    new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        section.classList.toggle('is-paused', !entry.isIntersecting);
-      });
-    }).observe(section);
-  }
+  //   new IntersectionObserver(entries => {
+  //     entries.forEach(entry => {
+  //       section.classList.toggle('is-paused', !entry.isIntersecting);
+  //     });
+  //   }).observe(section);
+  // }
 
   function initHeroFade() {
     const hero = document.querySelector('.hero-content');
@@ -55,23 +55,23 @@
     }, { passive: true });
   }
 
-  function initClientsLoop() {
-  const track = document.querySelector('.clients-track');
-  if (!track) return;
+//   function initClientsLoop() {
+//   const track = document.querySelector('.clients-track');
+//   if (!track) return;
 
-  Array.from(track.children).forEach(item => {
-    const clone = item.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    const img = clone.querySelector('img');
-    if (img) img.alt = '';
-    track.appendChild(clone);
-  });
-}
+//   Array.from(track.children).forEach(item => {
+//     const clone = item.cloneNode(true);
+//     clone.setAttribute('aria-hidden', 'true');
+//     const img = clone.querySelector('img');
+//     if (img) img.alt = '';
+//     track.appendChild(clone);
+//   });
+// }
 
   initNav();
   initStoryToggle();
-  initClientsPause();
+  // initClientsPause();
   initHeroFade();
-  initClientsLoop();
+  // initClientsLoop();
 })();
 

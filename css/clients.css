@@ -1,4 +1,4 @@
-/*PRO KOHO JSME TOČILI loga */
+/* 
 .clients {
   --logo-count: 17;
   --logo-w: 137px;
@@ -6,8 +6,7 @@
   --scroll-duration: 120s;
   padding: 80px 0;
   background: var(--color-bg-surface);
-  /* border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border); */
+ 
 }
 
 .clients-scroll {
@@ -53,4 +52,64 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+} */
+
+/* ===== Sekce Klienti: tři loga vedle sebe ===== */
+
+#klienti {
+  padding: clamp(3px, 1vw, 3px);
 }
+
+#klienti .container {
+  width: min(100% - 32px, 720px);
+  margin-inline: auto;
+}
+
+#klienti .clients-scroll::before,
+#klienti .clients-scroll::after {
+  content: none;
+}
+
+#klienti .clients-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 240px));
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 2.5vw, 28px);
+  width: 100%;
+  margin: 0 auto;
+  padding: 8px 0; 
+  animation: none;
+  transform: none;
+}
+
+
+#klienti .client-logo {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  padding: clamp(10px, 2vw, 24px);
+  overflow: hidden;
+  
+} 
+
+#klienti .client-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+  transition: transform 0.3s ease;
+}
+
+
+
