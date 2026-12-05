@@ -19,8 +19,6 @@
 
 .services .container { position: relative; }
 
-
-
 .services-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -32,12 +30,9 @@
 .service-item {
   position: relative;
   padding: 16px 14px;
-  transition: transform .3s ease;
 }
 
-.service-item:hover { transform: translateY(-6px); }
-
-.service-icon {
+/* .service-icon {
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -47,23 +42,17 @@
   justify-content: center;
   margin: 0 auto 16px;
   color: #ffffff;
-  transition: transform .5s ease, border-color .3s ease;
 }
 
-.service-item:hover .service-icon {
-  transform: rotate(90deg);
-  border-color: var(--color-accent);
-}
-
-.service-icon svg { width: 20px; height: 20px; }
+.service-icon svg { width: 20px; height: 20px; } */
 
 .service-item h3 {
-  font-size: 16px;
+  font-size: 21.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .5px;
   color: var(--color-text-primary);
-  margin-bottom: 10px;
+  margin-bottom: 39px;
 }
 
 .service-item p {
@@ -71,17 +60,6 @@
   line-height: 1.7;
   color: var(--color-text-secondary);
 }
-
-.service-line {
-  display: block;
-  width: 0;
-  height: 2px;
-  background: var(--color-accent);
-  margin: 16px auto 0;
-  transition: width .35s ease;
-}
-
-.service-item:hover .service-line { width: 100%; }
 
 .services-note {
   position: relative;
@@ -92,6 +70,100 @@
   line-height: 1.8;
   color: var(--color-text-secondary);
   opacity: 70%;
+}
+
+/* Fotka je mimo desktop s kurzorem skrytá */
+.service-media,
+.service-photo-bw { display: none; }
+
+/* ===== HOVER EFEKT: jen velký displej s kurzorem ===== */
+@media (min-width: 969px) and (hover: hover) and (pointer: fine) {
+
+  /* Karta */
+  .service-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 400px;                 /* výška karty */
+    padding: 24px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;               /* zaoblení */
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color .35s ease;
+  }
+
+  /* Mezera nad obsahem, po najetí se roztáhne a posune text dolů */
+  .service-item::before {
+    content: '';
+    flex: 0 0 70px;
+    transition: flex-basis .35s ease;
+  }
+
+  .service-item:hover { border-color: var(--color-accent); }
+  .service-item:hover::before { flex-basis: 0; }
+
+  /* Černobílá fotka v klidu */
+  .service-photo-bw {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: grayscale(1) brightness(.2);
+  }
+
+  /* Vrstva s fotkou, v klidu schovaná pod spodní hranou */
+  .service-media {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;                  /* zazoomovaná fotka nesmí přečnívat */
+    background: #1d2c4a;               /* barva, než se nahraje fotka */
+    transform: translateY(101%);
+    transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .service-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;                 /* vyplní celou kartu bez deformace */
+    transform: scale(1.15);
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* Tmavý přechod kvůli čitelnosti textu */
+  .service-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 5, 9, 0.97) 0%,
+    rgba(2, 4, 8, 0.88) 40%,
+    rgba(0, 1, 2, 0.42) 70%,
+    rgba(2, 5, 10, 0.1) 100%
+  );
+}
+
+  .service-item:hover .service-media { transform: translateY(0); }
+  .service-item:hover .service-photo { transform: scale(1); }
+
+  /* Ikona zmizí */
+  /* .service-icon {
+    flex-shrink: 0;
+    transition: opacity .2s ease;
+  } */
+
+  .service-item:hover .service-icon { opacity: 0; }
+
+  /* Světlejší text na fotce */
+  .service-item p { transition: color .35s ease; }
+  .service-item:hover p { color: #e6edf7; }
 }
 
 @media (max-width: 968px) {
