@@ -17,11 +17,11 @@
     { src: 'zaznam-koncertu',         alt: 'Záznam koncertu',         w: 1600, h: 900  },
     { src: 'prenos-bohosluzby',       alt: 'Přenos bohoslužby',       w: 1600, h: 900  },
     { src: 'festival-duchovni-hudby', alt: 'Festival duchovní hudby', w: 1600, h: 1067 },
-    { src: 'literarni-pout',          alt: 'Literární pouť',          w: 1600, h: 1153 },
+    // { src: 'literarni-pout',          alt: 'Literární pouť',          w: 1600, h: 1153 },
     //---------
     { src: 'pietni-akt',              alt: 'Pietní akt',              w: 1600, h: 1067 },
     { src: 'hudba-na-schodech',       alt: 'Hudba na schodech',       w: 1600, h: 1066 },
-    { src: 'letecka-technika',        alt: 'Letecká technika',        w: 1600, h: 1067 },
+    // { src: 'letecka-technika',        alt: 'Letecká technika',        w: 1600, h: 1067 },
     // { src: 'reportazni-rozhovor',     alt: 'Reportážní rozhovor',     w: 1600, h: 1069 },
     // { src: 'reportazni-rozhovor',     alt: 'Reportážní rozhovor',     w: 1600, h: 1069 },
     { src: 'hudecek-luhacovice',      alt: 'Hudeček Luhačovice',      w: 1600, h: 1200 }

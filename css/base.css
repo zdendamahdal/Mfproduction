@@ -45,25 +45,25 @@
 
 :root {
   --color-bg-base: #0B1220;
-  --color-bg-surface: #131E32;
+  --color-bg-surface: #0B1220;
   --color-bg-elevated: #1D2B45;
   --color-bg-card: var(--color-bg-elevated);
   --color-bg-alt: var(--color-bg-surface);
-  --color-bg-footer: #070C16;
+  --color-bg-footer: #0B1220;
 
   --color-text-primary: #F4F7FB;
-  --color-text-secondary: #BCC8DA;
-  --color-text-muted: #93A3BC;
+  --color-text-secondary: #F4F7FB;
+  --color-text-muted: #F4F7FB;
 
-  --color-border: #2C3E5C;
-  --color-border-subtle: #22314B;
-  --color-border-strong: #5C74A0;
+  --color-border: #1D2B45;
+  --color-border-subtle: #1D2B45;
+  --color-border-strong: #2563EB;
 
   --color-accent: #2563EB;
-  --color-accent-hover: #1D4ED8;
+  --color-accent-hover: #2563EB;
   --color-accent-muted: rgba(37, 99, 235, .18);
-  --color-on-accent: #FFFFFF;
-  --color-link: #74AEFF;
+  --color-on-accent: #F4F7FB;
+  --color-link: #F4F7FB;
 
   --overlay-rgb: 11, 18, 32;
   --header-height: 64px;

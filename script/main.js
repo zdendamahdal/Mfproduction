@@ -55,6 +55,38 @@
     }, { passive: true });
   }
 
+const statsSection = document.querySelector('#o-nas');
+const statItems = document.querySelectorAll('.stat'); // Cíluje celý blok (číslo + <p>)
+
+function revealStatsOnScroll() {
+  if (!statsSection) return;
+
+  const rect = statsSection.getBoundingClientRect();
+  const windowHeight = window.innerHeight;
+
+  // Rozsah scrollu, během kterého probíhá odhalování
+  const start = windowHeight * 0.85;
+  const end = windowHeight * 0.35;
+
+  let progress = (start - rect.top) / (start - end);
+  progress = Math.min(Math.max(progress, 0), 1);
+
+  statItems.forEach((stat, index) => {
+    // Postupné odhalování jednotlivých bloků zleva doprava
+    const staggerProgress = Math.min(Math.max((progress - index * 0.12) / 0.76, 0), 1);
+    
+    // Převod 0..1 na -50%..100%
+    const revealValue = -50 + (staggerProgress * 150);
+    stat.style.setProperty('--reveal', `${revealValue}%`);
+  });
+}
+
+window.addEventListener('scroll', revealStatsOnScroll, { passive: true });
+revealStatsOnScroll();
+
+window.addEventListener('scroll', revealStatsOnScroll, { passive: true });
+revealStatsOnScroll(); // Kontrola hned při načtení stránky
+
 //   function initClientsLoop() {
 //   const track = document.querySelector('.clients-track');
 //   if (!track) return;

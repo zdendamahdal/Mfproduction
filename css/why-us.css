@@ -19,6 +19,8 @@
   text-align: center;
 }
 
+
+
 /* číslo: bílá -> jemná modrá, stín přes filter (text-shadow by se kreslil přes průhledný text) */
 .stat h2 {
   margin: 0;
@@ -49,6 +51,25 @@
 /* prostřední číslo je větší */
 .stat--main h2 {
   font-size: clamp(4rem, 4.5vw, 8rem);
+}
+
+.stat {
+  /* Proměnná řízená přes JS: -50 % (skryto) až 100 % (plně odhaleno) */
+  --reveal: -50%;
+  
+  /* Maska přes celý blok (.stat) = číslo i popisek se odhalí shora dolů */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black var(--reveal),
+    transparent calc(var(--reveal) + 50%)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black var(--reveal),
+    transparent calc(var(--reveal) + 50%)
+  );
+  
+  will-change: mask-image, -webkit-mask-image;
 }
 
 @media (max-width: 768px) {

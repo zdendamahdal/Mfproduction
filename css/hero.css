@@ -1,7 +1,7 @@
 /*HERO*/
 .hero {
   position: relative;
-  min-height: 50vh;
+  min-height: 40vh;
   display: flex;
   align-items: center;
   padding-top: var(--header-height);
@@ -19,14 +19,53 @@
   height: 100%;
   object-fit: cover;
   object-position: right center;
-  opacity: 0.6;
+  opacity: 0.2;
 }
 
+
+.logo-hero {
+  position: absolute;
+  z-index: 1;
+  top: var(--header-height);
+  bottom: 0;
+  left: 9vw;
+  width: 82vw; /* Zkráceno na 82vw, aby logo nepřesahovalo pravý okraj obrazovky (9vw left + 82vw width = 91vw) */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* Zarovnání k levému okraji vymezeného prostoru */
+  pointer-events: none;
+  overflow: hidden; /* Pojistka proti nechtěnému přetečení */
+}
 
 .logo-hero img {
-  height: 100%;
-  width: auto;
+  /* Přirozená flexibilní velikost na základě šířky obrazovky:
+     Zabere cca 48% šířky obrazovky (přesně jako na screenshotu vpravo za textem),
+     ale ne více než 750px na velkých 4K/UHD monitorech */
+  width: 48vw;
+  max-width: 750px;
+  min-width: 320px; /* Pojistka, aby nebylo příliš malé na mobilu/tabletu */
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.9);
+  opacity: 0.1P; /* Pro dosažení jemného vnoření do pozadí */
+  
+  /* Volitelný posun, pokud chceš, aby bylo trochu výraznější/větší (cca 10–15 % větší než teď) */
+  /* transform: scale(1.1); */
 }
+
+@media (max-width: 1100px) {
+  .logo-hero {
+    left: 4vw;
+    width: 20vw;
+  }
+}
+
+@media (max-width: 800px) {
+  .logo-hero {
+    display: none;
+  }
+}
+
 .hero-gradient {
   position: absolute;
   inset: 0;
@@ -43,7 +82,8 @@
 
 .hero h1 {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(2.2rem, 5.6vw, 4.4rem);
+  /* Min: 35px (mobil), Ideál: 6vw (škáluje s oknem), Max: 144px (4K strop) */
+  font-size: clamp(2.2rem, 4vw, 9rem);
   font-weight: 400;
   line-height: 1.06;
   text-transform: uppercase;
@@ -54,12 +94,40 @@
 .hero-subtitle {
   margin-top: 10px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 13px;
+  /* Min: 13px (FullHD a níž), Ideál: 0.9vw, Max: 28px (4K) */
+  font-size: clamp(0.8125rem, 0.9vw, 1.75rem);
   font-weight: 300;
-  letter-spacing: 2.5px;
+  /* Převedeno na em, aby rozestupy písmen rostly úměrně s velikostí fontu */
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   text-align: center;
   color: var(--color-text-primary);
+}
+@keyframes heroTextFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-content h1,
+.hero-content .hero-subtitle {
+  opacity: 0; 
+  animation: heroTextFadeIn 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-content .hero-subtitle {
+  animation-delay: 140ms; 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content h1,
+  .hero-content .hero-subtitle {
+    opacity: 1;
+    animation: none;
+  }
 }
 
 @media (max-width: 700px) {
