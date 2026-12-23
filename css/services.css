@@ -63,16 +63,28 @@
 }
 
 .kontakt-odkaz {
-  color: blue;
-  text-decoration: underline;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;      /* pohodlný cíl pro prst */
+  margin-top: 8px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .kontakt-odkaz:hover {
-  color: darkblue;
+  background: #1d4ed8;
 }
 
-.kontakt-odkaz:visited {
-  color: #fecc0c;
+.service-item:hover p,
+.service-item:focus-within p {
+  max-height: 220px;     /* aby se na desktopu neuřízlo tlačítko */
+  margin-top: 14px;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Fotka: v klidu černobílá a ztmavená */
@@ -173,7 +185,13 @@
 /* ===== DOTYK: žádný hover, fotka barevná, popisek vidět ===== */
 @media (hover: none) {
   .service-photo {
-    filter: grayscale(0) brightness(.85);
+    filter: grayscale(0) brightness(.75);
+  }
+
+  .service-item h3,
+  .service-item:hover h3,
+  .service-item:focus-within h3 {
+    opacity: 1;          /* nadpis po ťuknutí nezmizí */
   }
 
   .service-item p {
@@ -193,4 +211,32 @@
   font-size: 15px;
   line-height: 1.8;
   color: var(--color-text-primary);
+}
+
+@media (max-width: 699px) {
+  .services {
+    padding: 32px 0;
+  }
+
+  .services-list {
+    gap: 16px;
+  }
+
+  .service-item {
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+
+  .service-item::after {
+    background: linear-gradient(
+      to top,
+      rgba(11, 11, 13, .96) 0%,
+      rgba(11, 11, 13, .82) 55%,
+      rgba(11, 11, 13, .1) 100%
+    );
+  }
+
+  .services-note {
+    margin: 32px auto 0;
+  }
 }

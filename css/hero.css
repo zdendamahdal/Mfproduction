@@ -131,7 +131,13 @@
 }
 
 @media (max-width: 700px) {
-  .hero-content {
-    max-width: 100%;
+  .hero {
+    min-height: 0;
+    padding: calc(var(--header-height) + 48px) 0 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 15vw, 5rem);
+    text-align: center;
   }
 }

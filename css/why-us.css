@@ -74,7 +74,21 @@
 
 @media (max-width: 768px) {
   .why-content {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 0;
+    padding: 32px 12px;
+  }
+
+  .stat h2,
+  .stat--main h2 {
+    font-size: clamp(2rem, 10vw, 3.5rem);
+  }
+
+  .stat p {
+    margin: 8px 0 0;
+    padding-left: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em; /* široké prostrkání se do sloupce nevejde */
   }
 }
