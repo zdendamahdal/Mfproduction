@@ -47,7 +47,7 @@
   height: auto;
   object-fit: contain;
   filter: grayscale(1) brightness(0.9);
-  opacity: 0.1P; /* Pro dosažení jemného vnoření do pozadí */
+  opacity: 0.1; /* Pro dosažení jemného vnoření do pozadí */
   
   /* Volitelný posun, pokud chceš, aby bylo trochu výraznější/větší (cca 10–15 % větší než teď) */
   /* transform: scale(1.1); */

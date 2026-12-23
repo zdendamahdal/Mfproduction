@@ -58,16 +58,22 @@
 
   /* ---------- POSUN NA KARTU ---------- */
   function scrollToCard(index, instant) {
-    index = Math.max(0, Math.min(cards.length - 1, index));
-    var stageBox = stage.getBoundingClientRect();
-    var cardBox = cards[index].getBoundingClientRect();
-    // Střed karty se scale() transformem neposouvá, takže je spolehlivý.
-    var delta = (cardBox.left + cardBox.width / 2) - (stageBox.left + stageBox.width / 2);
-    stage.scrollTo({
-      left: stage.scrollLeft + delta,
-      behavior: instant ? 'auto' : 'smooth'
-    });
-  }
+  index = Math.max(0, Math.min(cards.length - 1, index));
+
+  var card = cards[index];
+
+  var target =
+    stage.scrollLeft +
+    (card.getBoundingClientRect().left +
+     card.getBoundingClientRect().width / 2) -
+    (stage.getBoundingClientRect().left +
+     stage.clientWidth / 2);
+
+  stage.scrollTo({
+    left: target,
+    behavior: instant ? 'auto' : 'smooth'
+  });
+}
 
   /* ---------- KTERÁ KARTA JE UPROSTŘED ---------- */
   function nearestCard() {

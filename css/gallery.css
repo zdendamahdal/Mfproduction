@@ -26,7 +26,7 @@
   padding: 40px 0;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
@@ -37,11 +37,12 @@
   display: none;
 }
 
-/* Rozpěrky, aby se i první a poslední karta daly nascrollovat doprostřed. */
-.mfg-stage::before,
-.mfg-stage::after {
-  content: '';
-  flex: 0 0 50%;
+.mfg-stage {
+  box-sizing: border-box;
+  padding-left: 50%;
+  padding-right: 50%;
+  scroll-padding-left: 50%;
+  scroll-padding-right: 50%;
 }
 
 .mfg-card {
@@ -124,6 +125,7 @@
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(12, 31, 61, 0.7);
+  opacity: .5;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--color-text-primary);

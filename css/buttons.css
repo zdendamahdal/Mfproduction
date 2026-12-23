@@ -32,3 +32,38 @@
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(11, 94, 215, 0.35);
 }
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-actions .btn {
+  justify-content: center;
+  min-height: 48px;
+}
+
+.cta-actions .btn-call {
+  display: none;          /* na desktopu skryté */
+}
+
+@media (max-width: 768px) {
+  .cta-actions .btn {
+    flex: 1 1 200px;      /* roztáhnou se jen na mobilu */
+  }
+
+  .cta-actions .btn-call {
+    display: inline-flex;
+  }
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid #ffffff; 
+}
+
+.btn-outline:hover {
+  background: rgba(254, 204, 12, 0.12);
+}
